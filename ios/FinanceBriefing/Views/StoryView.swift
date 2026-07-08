@@ -130,9 +130,9 @@ struct StoryView: View {
             id: "preview",
             headline: "Central banks signal a longer path back to neutral rates",
             paragraphs: [
-                "Policymakers on both sides of the Atlantic pushed back against market expectations of rapid easing this week, arguing that services inflation remains too sticky to declare victory.",
-                "For banks, the implication is a longer stretch of elevated funding costs — but also sustained net interest margins that have quietly become the sector's main earnings engine.",
-                "The story to watch is commercial real estate: refinancing walls hit hardest in a higher-for-longer world, and regional lenders hold the concentrated exposure."
+                "Central banks in the U.S. and Europe pushed back this week against hopes for quick interest-rate cuts. When a central bank cuts rates, borrowing money gets cheaper, which usually speeds the economy up. Policymakers are holding off because \"services inflation\" — price increases in things like restaurants, haircuts, and insurance, as opposed to physical goods — is still running higher than they'd like.",
+                "This matters for banks through something called the net interest margin: the gap between what a bank pays depositors for holding their money and what it charges borrowers for loans. Higher rates for longer keep that gap wide, which is good for bank profits even as it makes borrowing more expensive for everyone else.",
+                "The area to watch is commercial real estate — office buildings and similar properties bought with loans that eventually come due and need to be refinanced. Regional banks, which are smaller and hold more of these loans relative to their size than giant banks like JPMorgan, are the most exposed if borrowers can't refinance at today's higher rates."
             ],
             source: "Financial Times",
             sourceURL: URL(string: "https://ft.com")!,

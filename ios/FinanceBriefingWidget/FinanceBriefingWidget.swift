@@ -78,7 +78,7 @@ struct BriefingWidgetView: View {
         VStack(alignment: .leading, spacing: 8) {
             accentLabel(story)
             Text(story.headline)
-                .font(.system(size: 14, weight: .semibold))
+                .font(.system(size: 14, weight: .semibold, design: .serif))
                 .foregroundStyle(charcoal)
                 .lineSpacing(2)
                 .lineLimit(5)
@@ -92,7 +92,7 @@ struct BriefingWidgetView: View {
             VStack(alignment: .leading, spacing: 8) {
                 accentLabel(story)
                 Text(story.headline)
-                    .font(.system(size: 15, weight: .semibold))
+                    .font(.system(size: 15, weight: .semibold, design: .serif))
                     .foregroundStyle(charcoal)
                     .lineSpacing(2)
                     .lineLimit(4)

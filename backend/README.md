@@ -5,7 +5,8 @@ Node/TypeScript service that powers the iOS app:
 - **Daily at 9am** (cron, configurable via `BRIEFING_CRON`/`TZ`): uses the
   Claude API (`claude-opus-4-8` with the web search + web fetch server tools)
   to find the day's 5 most important finance/banking/consulting stories and
-  *write* a 2–3 paragraph narrative insight for each — then enriches each story
+  *write* a beginner-friendly narrative insight for each (jargon defined inline,
+  no prior knowledge assumed) — then enriches each story
   with its article's `og:image` and stores the briefing as JSON.
 - **APNs push** right after curation: *"Your morning finance briefing is
   ready"* to every registered device (dependency-free HTTP/2 + ES256 client).

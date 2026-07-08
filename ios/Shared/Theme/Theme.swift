@@ -23,11 +23,16 @@ enum Theme {
     /// Hairline separators — charcoal @ 10%
     static let separator = text.opacity(0.10)
 
-    // MARK: - Typography (SF Pro via system fonts)
+    // MARK: - Typography
+    // Headlines use the system *serif* design — this renders as New York on
+    // iOS, Apple's built-in editorial serif. It's the same register as the
+    // serif Anthropic uses for headings on anthropic.com, without pulling in
+    // a licensed font. Body/meta text stays on the SF Pro sans-serif system
+    // font for contrast and readability at small sizes.
 
-    /// Large story headline
+    /// Large story headline — serif, for an editorial feel
     static func headline(_ size: CGFloat = 28) -> Font {
-        .system(size: size, weight: .semibold, design: .default)
+        .system(size: size, weight: .semibold, design: .serif)
     }
 
     /// Body prose — comfortable reading size with looser leading applied at call site
