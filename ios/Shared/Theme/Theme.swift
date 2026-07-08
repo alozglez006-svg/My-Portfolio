@@ -24,31 +24,36 @@ enum Theme {
     static let separator = text.opacity(0.10)
 
     // MARK: - Typography
-    // Headlines use Cooper Lt BT (the licensed .ttf lives at
-    // FinanceBriefing/Resources/Fonts/CooperLtBTRegular.ttf) — NOT a system
-    // font, so it must be added to both targets and registered in each
-    // target's Info.plist before it renders (see ios/README.md → "Custom
-    // font: Cooper BT"). Until then, SwiftUI silently falls back to the
-    // system font, so nothing crashes if it's missing — it just won't look
-    // right yet. Body/meta text stays on the SF Pro sans-serif system font.
+    // Three families, three jobs:
+    //  - Headline → Cooper Lt BT (FinanceBriefing/Resources/Fonts/CooperLtBTRegular.ttf)
+    //  - Body & meta ("the rest of the text") → Lora, regular weight
+    //    (FinanceBriefing/Resources/Fonts/LoraVariableFont_wght.ttf)
+    //  - Subtitles/labels (the small caps eyebrows, e.g. "BANKING") → stay on
+    //    the SF Pro system font, set bold for emphasis against the two serifs.
+    // Neither custom font ships with iOS — both must be added to both
+    // targets and registered in each target's Info.plist before they render
+    // (see ios/README.md → "Custom fonts"). Until then SwiftUI silently
+    // falls back to the system font, so nothing crashes if one is missing —
+    // it just won't look right yet.
 
-    /// Exact PostScript name read from the font file's internal name table —
+    /// Exact PostScript names read from each font file's own name table —
     /// this is what Font.custom must match, which is often NOT the filename.
     private static let headlineFontName = "CooperLtBT-Regular"
+    private static let bodyFontName = "Lora-Regular"
 
     /// Large story headline — Cooper Lt BT
     static func headline(_ size: CGFloat = 28) -> Font {
         .custom(headlineFontName, size: size)
     }
 
-    /// Body prose — comfortable reading size with looser leading applied at call site
-    static let body = Font.system(size: 17, weight: .regular)
+    /// Body prose — Lora, regular weight
+    static let body = Font.custom(bodyFontName, size: 17)
 
-    /// Small caps-style metadata (source, date)
-    static let meta = Font.system(size: 13, weight: .medium)
+    /// Small metadata (source, date, page position) — Lora, regular weight
+    static let meta = Font.custom(bodyFontName, size: 13)
 
-    /// Section label ("TODAY'S BRIEFING")
-    static let label = Font.system(size: 12, weight: .semibold)
+    /// Subtitle / eyebrow label ("BANKING", "TODAY'S BRIEFING") — system font, bold
+    static let label = Font.system(size: 12, weight: .bold)
 
     // MARK: - Spacing
 

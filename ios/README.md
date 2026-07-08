@@ -2,7 +2,8 @@
 
 A morning finance/banking/consulting briefing app in Anthropic's aesthetic:
 cream `#F5F3F0` backgrounds, charcoal `#1A1A1A` text, terracotta `#D97757` accent,
-SF Pro typography, generous whitespace.
+generous whitespace. Type is mixed on purpose: Cooper Lt BT for headlines, Lora
+for body/meta text, bold SF Pro for subtitle labels — see step 7 below.
 
 ## Structure
 
@@ -14,7 +15,9 @@ ios/
 │   ├── Views/
 │   │   ├── BriefingView.swift     # Vertical pager of today's stories
 │   │   └── StoryView.swift        # Narrative prose story view
-│   └── Resources/Fonts/CooperLtBTRegular.ttf  # Headline font (see step 7)
+│   └── Resources/Fonts/            # Headline + body fonts (see step 7)
+│       ├── CooperLtBTRegular.ttf
+│       └── LoraVariableFont_wght.ttf
 ├── FinanceBriefingWidget/      # Widget extension target
 │   └── FinanceBriefingWidget.swift  # Small + medium home screen widget
 └── Shared/                     # Compiled into BOTH targets
@@ -45,23 +48,29 @@ The Swift sources are project-ready but you create the Xcode project locally:
    `financebriefing://story/<id>`.
 6. **Backend URL**: set `BriefingAPI.baseURL` in `Shared/Networking/BriefingAPI.swift`
    to your deployed backend.
-7. **Custom font: Cooper Lt BT**. Headlines (`Theme.headline`) are set in
-   Cooper Lt BT, a licensed display serif. The `.ttf` is already in the repo
-   at `FinanceBriefing/Resources/Fonts/CooperLtBTRegular.ttf`, and its exact
-   PostScript name — `CooperLtBT-Regular`, read from the file's own name
-   table — is already wired into `headlineFontName` in `Theme.swift`. In
-   Xcode you still need to register it:
-   - Drag `CooperLtBTRegular.ttf` into the project, checking **both** the
+7. **Custom fonts: Cooper Lt BT + Lora**. Three type roles, three treatments:
+   headlines (`Theme.headline`) are Cooper Lt BT; body and meta text
+   (`Theme.body`, `Theme.meta` — paragraphs, source, date, page position) are
+   Lora at regular weight; subtitle/eyebrow labels (`Theme.label`, e.g. the
+   "BANKING" category tag) stay on the system font, set bold. Both `.ttf`
+   files are already in the repo under `FinanceBriefing/Resources/Fonts/`,
+   and their exact PostScript names — `CooperLtBT-Regular` and `Lora-Regular`,
+   both read from each file's own name table — are already wired into
+   `Theme.swift`. In Xcode you still need to register them:
+   - Drag both `.ttf` files into the project, checking **both** the
      `FinanceBriefing` and `FinanceBriefingWidget` target membership boxes —
-     the widget extension has its own bundle and won't see a font added only
+     the widget extension has its own bundle and won't see fonts added only
      to the app.
    - In **each** target's Info settings, add a "Fonts provided by application"
-     (`UIAppFonts`) array containing `CooperLtBTRegular.ttf`.
+     (`UIAppFonts`) array containing both filenames.
    - Without this step, SwiftUI silently falls back to the system font (no
-     crash) — if headlines don't look right, this is almost always why.
-   - This file is the Light/Regular cut only. If you license Bold or Italic
-     cuts later, add them the same way and reference their own PostScript
-     names (e.g. as a second `Theme` font for emphasis).
+     crash) — if type doesn't look right, this is almost always why.
+   - `LoraVariableFont_wght.ttf` is a variable font (weight axis 400–700);
+     `Font.custom("Lora-Regular", size:)` resolves it at its default instance
+     (400 / Regular), matching the "regular weight" body treatment used here.
+   - `CooperLtBTRegular.ttf` is the Light/Regular cut only. If you license
+     Bold or Italic cuts of either family later, add them the same way and
+     reference their own PostScript names.
 
 ## Behavior
 

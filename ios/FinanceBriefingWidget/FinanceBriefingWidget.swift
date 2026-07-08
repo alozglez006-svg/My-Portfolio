@@ -117,7 +117,7 @@ struct BriefingWidgetView: View {
                 .fill(terracotta)
                 .frame(width: 14, height: 2)
             Text(story.category.uppercased())
-                .font(.system(size: 10, weight: .semibold))
+                .font(.system(size: 10, weight: .bold))
                 .kerning(1.2)
                 .foregroundStyle(terracotta)
         }
