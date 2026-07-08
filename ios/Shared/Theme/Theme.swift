@@ -24,15 +24,21 @@ enum Theme {
     static let separator = text.opacity(0.10)
 
     // MARK: - Typography
-    // Headlines use the system *serif* design — this renders as New York on
-    // iOS, Apple's built-in editorial serif. It's the same register as the
-    // serif Anthropic uses for headings on anthropic.com, without pulling in
-    // a licensed font. Body/meta text stays on the SF Pro sans-serif system
-    // font for contrast and readability at small sizes.
+    // Headlines use Cooper Lt BT (the licensed .ttf lives at
+    // FinanceBriefing/Resources/Fonts/CooperLtBTRegular.ttf) — NOT a system
+    // font, so it must be added to both targets and registered in each
+    // target's Info.plist before it renders (see ios/README.md → "Custom
+    // font: Cooper BT"). Until then, SwiftUI silently falls back to the
+    // system font, so nothing crashes if it's missing — it just won't look
+    // right yet. Body/meta text stays on the SF Pro sans-serif system font.
 
-    /// Large story headline — serif, for an editorial feel
+    /// Exact PostScript name read from the font file's internal name table —
+    /// this is what Font.custom must match, which is often NOT the filename.
+    private static let headlineFontName = "CooperLtBT-Regular"
+
+    /// Large story headline — Cooper Lt BT
     static func headline(_ size: CGFloat = 28) -> Font {
-        .system(size: size, weight: .semibold, design: .serif)
+        .custom(headlineFontName, size: size)
     }
 
     /// Body prose — comfortable reading size with looser leading applied at call site

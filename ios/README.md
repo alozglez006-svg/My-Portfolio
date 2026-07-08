@@ -11,9 +11,10 @@ ios/
 ├── FinanceBriefing/            # App target
 │   ├── FinanceBriefingApp.swift   # Entry point, push registration, deep links
 │   ├── ViewModels/BriefingViewModel.swift
-│   └── Views/
-│       ├── BriefingView.swift     # Vertical pager of today's stories
-│       └── StoryView.swift        # Narrative prose story view
+│   ├── Views/
+│   │   ├── BriefingView.swift     # Vertical pager of today's stories
+│   │   └── StoryView.swift        # Narrative prose story view
+│   └── Resources/Fonts/CooperLtBTRegular.ttf  # Headline font (see step 7)
 ├── FinanceBriefingWidget/      # Widget extension target
 │   └── FinanceBriefingWidget.swift  # Small + medium home screen widget
 └── Shared/                     # Compiled into BOTH targets
@@ -44,6 +45,23 @@ The Swift sources are project-ready but you create the Xcode project locally:
    `financebriefing://story/<id>`.
 6. **Backend URL**: set `BriefingAPI.baseURL` in `Shared/Networking/BriefingAPI.swift`
    to your deployed backend.
+7. **Custom font: Cooper Lt BT**. Headlines (`Theme.headline`) are set in
+   Cooper Lt BT, a licensed display serif. The `.ttf` is already in the repo
+   at `FinanceBriefing/Resources/Fonts/CooperLtBTRegular.ttf`, and its exact
+   PostScript name — `CooperLtBT-Regular`, read from the file's own name
+   table — is already wired into `headlineFontName` in `Theme.swift`. In
+   Xcode you still need to register it:
+   - Drag `CooperLtBTRegular.ttf` into the project, checking **both** the
+     `FinanceBriefing` and `FinanceBriefingWidget` target membership boxes —
+     the widget extension has its own bundle and won't see a font added only
+     to the app.
+   - In **each** target's Info settings, add a "Fonts provided by application"
+     (`UIAppFonts`) array containing `CooperLtBTRegular.ttf`.
+   - Without this step, SwiftUI silently falls back to the system font (no
+     crash) — if headlines don't look right, this is almost always why.
+   - This file is the Light/Regular cut only. If you license Bold or Italic
+     cuts later, add them the same way and reference their own PostScript
+     names (e.g. as a second `Theme` font for emphasis).
 
 ## Behavior
 
